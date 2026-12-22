@@ -388,8 +388,8 @@ const balloons=()=>mk('Начать тир','Лопай шарики за 10 с�
   step(dt){sky('#a9d4ff','#fff0f7');[60,240].forEach((a,i)=>draw('☁️',a,70+i*230,80));
     if(this.on){this.t-=dt;if(Math.random()<.05*dt)this.b.push({x:35+rnd(290),y:470,v:2+Math.random()*2,c:['#ff7fab','#ffc52e','#8f6fe0','#38c978'][rnd(4)]});
       draw('⏱ '+Math.ceil(this.t/60)+'   🪙 '+this.p,180,28,22);if(this.t<=0){this ==0){this.b=[];this.end(this.p)}}}
-    for(const o of this.b){o.y-=o.v*dt;const a=o.x+Math.sin(o.y/30)*6;x.fillStyle=o.c;x.beginPath();x.ellipse(a,o.y,25,31,0,0,7);x.fill();circ(a-9,o.y-11,6,'#fff8');box(a-1,o.y+31,2,30,'#4a3b6866',1)}}});
-
+    for(const o of this.b){o.y-=o.v*dt;const a=o.x+Math.sin(o.y/30)*6;x.fillStyle=o.c;x.beginPath();x.ellipse(a,o.y,25,31,0,0,7);x.fill();circ(a-9,o.y-11,6,'#fff8');box(a-1,o.y+31,2,30,'#4a3b6866',  
+if(this.t<=0){this.b=[];this.end(this.p)}}
 let bet=10, stake=10, AC=null, music=true, beat=0, noise=null;
 function note(f,d,v,type='sine',when=0){if(!AC||!music)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
 function brush(v,when=0){if(!AC||!music)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime+when;s.buffer=noise;f.type='highpass';f.frequency.value=6000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(f).connect(g).connect(AC.destination);s.start(t)}
